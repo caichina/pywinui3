@@ -330,7 +330,7 @@ pywinui3/
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\ruff.exe check src tests examples
+.\.venv\Scripts\ruff.exe check src tests examples tutorial
 .\.venv\Scripts\python.exe -m build
 ```
 
