@@ -1,0 +1,7 @@
+include README.md
+include CHANGELOG.md
+include LICENSE
+recursive-include docs *.png *.md
+recursive-include examples *.py
+recursive-include tutorial *.py *.md
+recursive-include tests *.py
