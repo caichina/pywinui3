@@ -13,7 +13,7 @@ def test_public_api_exports_are_resolvable_and_unique() -> None:
     assert len(pywinui3.__all__) == len(set(pywinui3.__all__))
     for name in pywinui3.__all__:
         assert hasattr(pywinui3, name), name
-    assert pywinui3.__version__ == __version__ == "0.1.0"
+    assert pywinui3.__version__ == __version__ == "0.2.0"
 
 
 def test_app_build_default_content_and_callable_content() -> None:
@@ -80,4 +80,3 @@ def test_gallery_callbacks_are_safe_before_window_exists() -> None:
     app._on_volume_changed(50)
     app._apply_dark(True)
     assert app._dark is True
-

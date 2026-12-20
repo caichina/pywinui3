@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-20
+
+### 兼容性
+
+- **支持 Python 3.16**：移除 `requires-python` 的 `<3.15` 上限，并在 `pyproject.toml` 中声明 Python 3.15 / 3.16 分类器。
+- 显式依赖 `winrt-runtime>=4.2.1,<5`。Python 3.16 暂无 PyWinRT 预编译 wheel，pip 会从 `winrt-runtime` 4.2.1 源码包构建（需要 MSVC C++ 生成工具和 Windows SDK）；Python 3.11–3.15 继续使用预编译 wheel。
+- 在 **Python 3.16.0a3 + Windows 11 + Windows App Runtime 2.7.2** 上验证：36 项测试全部通过，包括真实 WinUI 3 窗口、主题切换、标题栏、高 DPI、材质与定时关闭。
+
 ## 0.1.0 — 2026-12-18
 
 首个可运行版本。作者：**Jasonmine**。0.1.0 已发布到 PyPI：<https://pypi.org/project/pywinui3/0.1.0/>。

@@ -520,7 +520,7 @@ class GalleryApp(FluentApp):
                     ),
                     InfoBar(
                         "需要注意",
-                        "PyWinUI3 0.1.0 需要 Windows 11 与 Windows App Runtime 2.7。",
+                        f"PyWinUI3 {__version__} 需要 Windows 11 与 Windows App Runtime 2.7。",
                         severity=InfoBarSeverity.WARNING,
                     ),
                     spacing=12,
@@ -692,7 +692,7 @@ class GalleryApp(FluentApp):
             Card(
                 VStack(
                     Text(
-                        "0.1.0 聚焦组件、主题与窗口体验。以下能力尚未包含在这个版本中：",
+                        f"{__version__} 聚焦组件、主题与窗口体验。以下能力尚未包含在这个版本中：",
                         Typography.BODY,
                         TextTone.SECONDARY,
                     ),

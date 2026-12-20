@@ -13,7 +13,7 @@
 项目地址：
 
 - GitHub：<https://github.com/caichina/pywinui3>
-- PyPI：<https://pypi.org/project/pywinui3/0.1.0/>
+- PyPI：<https://pypi.org/project/pywinui3/0.2.0/>
 
 > 【图片位置 1：在 CSDN 编辑器中上传 `docs/images/gallery-light.png`】
 >
@@ -42,15 +42,17 @@ WinUI XAML → PyWinRT → Microsoft.UI.Xaml 原生控件
 - 标题栏按钮会跟随应用实际主题切换深色/浅色符号；
 - 启动时启用 Per-Monitor V2 DPI 感知，在 125% / 150% 缩放下保持清晰。
 
-当前版本 `0.1.0` 包含 18 个 Fluent 组件、7 级字体阶梯、42 个内置图标和四页可交互画廊。
+当前版本 `0.2.0` 包含 18 个 Fluent 组件、7 级字体阶梯、42 个内置图标和四页可交互画廊，并已支持 Python 3.16。
 
 ## 安装
 
 环境要求：
 
 - Windows 11（x64）
-- Python 3.11 – 3.14
+- Python 3.11 – 3.16（3.16 目前为 alpha）
 - Windows App Runtime 2.7（Windows App SDK 2.7.x）
+
+> Python 3.16 用户注意：PyWinRT 暂时还没有 cp316 的预编译 wheel，pip 会自动从源码构建 `winrt-runtime`，需要本机安装 Visual Studio 的“使用 C++ 的桌面开发”工作负载和 Windows SDK。
 
 ```powershell
 python -m pip install pywinui3
@@ -59,10 +61,10 @@ python -m pip install pywinui3
 也可以使用国内镜像源：
 
 ```powershell
-# 华为云（已确认同步 0.1.0）
+# 华为云
 python -m pip install pywinui3 -i https://repo.huaweicloud.com/repository/pypi/simple
 
-# 上海交通大学（已确认同步 0.1.0）
+# 上海交通大学
 python -m pip install pywinui3 -i https://mirror.sjtu.edu.cn/pypi/web/simple
 
 # 清华 TUNA
@@ -166,7 +168,7 @@ python hello.py
 
 ## 怎么写出可维护的小应用
 
-`0.1.0` 还没有 MVVM 或响应式状态库，但可以先用一个非常清晰的模式：
+`0.2.0` 还没有 MVVM 或响应式状态库，但可以先用一个非常清晰的模式：
 
 ```python
 def add_task(self) -> None:
@@ -259,13 +261,13 @@ python -m pywinui3.gallery
 
 ## 当前边界
 
-`0.1.0` 是一个 alpha 版本，我想如实说明它的范围：
+`0.2.0` 是一个 alpha 版本，我想如实说明它的范围：
 
 - 仅支持 Windows；没有跨平台计划；
 - 还没有 MVVM / 响应式数据绑定，动态界面通过 `window.find()`、`set_text()` 或重建组件树完成；
 - 只实现了常用组件子集，不是整个 Fluent Design System 的完整复刻；
 - 单窗口；尚未封装多窗口、对话框和 MSIX 打包；
-- 已在 Windows 11 x64 + Python 3.13 + Windows App Runtime 2.7.2 上完整验证。
+- 已在 Windows 11 x64 + Python 3.13 / Python 3.16.0a3 + Windows App Runtime 2.7.2 上完整验证。
 
 后续会继续补充更多控件、状态管理和打包工具。欢迎 Star、提 Issue 或 PR，也欢迎告诉我你最想先看到哪个组件。
 
@@ -273,8 +275,7 @@ python -m pywinui3.gallery
 
 - GitHub：<https://github.com/caichina/pywinui3>
 - PyPI：<https://pypi.org/project/pywinui3/>
-- Releases：<https://github.com/caichina/pywinui3/releases/tag/v0.1.0>
+- Releases：<https://github.com/caichina/pywinui3/releases/tag/v0.2.0>
 - 教程：<https://github.com/caichina/pywinui3/tree/main/tutorial>
 
 如果这个项目对你有帮助，欢迎点一个 Star。感谢阅读！
-

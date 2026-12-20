@@ -12,7 +12,7 @@
 .\.venv\Scripts\python.exe tutorial\lesson01_hello.py
 ```
 
-也可以用已经安装 PyWinUI3 的 Python 3.11–3.14（确保 `python` 指向它）：
+也可以用已经安装 PyWinUI3 的 Python 3.11–3.16（确保 `python` 指向它）：
 
 ```powershell
 python tutorial\lesson01_hello.py

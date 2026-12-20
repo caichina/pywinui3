@@ -30,22 +30,24 @@ PyWinUI3 是一个构建在 **WinUI 3 / Windows App SDK** 之上的 Python 声�
 | 项目 | 要求 |
 | --- | --- |
 | 操作系统 | Windows 11（x64 已验证；Windows 10 未测试） |
-| Python | CPython 3.11 – 3.14 |
+| Python | CPython 3.11 – 3.16（3.16 目前为 alpha） |
 | 运行时 | Windows App Runtime **2.7**（Windows App SDK 2.7.x） |
 | 绑定 | PyWinRT 4.2 / `winrt-Microsoft.WindowsAppSDK.WinUI` 2.7.x |
 
 > Windows App Runtime 需要单独安装：<https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads>。
 > 如果缺少匹配的运行时，`FluentApp.run()` 使用 `ON_NO_MATCH_SHOW_UI` 启动选项，让 Windows App SDK 提示安装。
 
-本项目在 **Windows 11 26200、Python 3.13.0、Windows App Runtime 2.7.2** 上完成过真实窗口验证。
+本项目在 **Windows 11 26200、Windows App Runtime 2.7.2** 上完成过真实窗口验证，覆盖 **Python 3.13.0** 与 **Python 3.16.0a3**。在 Python 3.16 上 36 项测试全部通过。
 
 ## 安装
 
-已发布到 PyPI：[pywinui3 0.1.0](https://pypi.org/project/pywinui3/)。
+已发布到 PyPI：[pywinui3 0.2.0](https://pypi.org/project/pywinui3/)。
 
 ```powershell
 python -m pip install pywinui3
 ```
+
+> **Python 3.16 注意**：PyWinRT 目前还没有发布 `winrt-runtime` 的 cp316 预编译 wheel，pip 会自动从源码包构建它。请先安装 Visual Studio 的“使用 C++ 的桌面开发”工作负载和 Windows SDK。Python 3.11–3.15 可直接使用预编译 wheel；Python 3.16 目前仍是 alpha 版本。
 
 也可以指定国内镜像源（镜像站会从 PyPI 自动同步，若尚未同步可换用其他源或官方源）：
 
@@ -345,7 +347,7 @@ $env:PYWINUI3_RUN_WINUI_TESTS = "1"
 
 ## 设计边界与路线图
 
-0.1.0 是一个**扎实的 alpha 起点**，不是 Fluent Design System 的完整实现：
+0.2.0 是一个**扎实的 alpha 起点**，不是 Fluent Design System 的完整实现：
 
 - 还没有 MVVM / 响应式状态管理；动态更新目前通过 `window.find()`、`set_text()` 或重建页面完成。
 - 没有自定义控件模板 API；组件通过常用属性生成原生 Fluent 控件，额外 XAML 属性可作为扩展入口。
@@ -353,7 +355,7 @@ $env:PYWINUI3_RUN_WINUI_TESTS = "1"
 - 内置图标是精选集合（42 个），不是完整的 Segoe Fluent Icons 目录；可传任意字形字符串。
 - 已适配高 DPI 与窗口大小变化；在 `PaneDisplayMode.AUTO` 下，窄窗口的 `NavigationView` 会自动切换为顶部或紧凑布局。
 - 未提供 MSIX 打包、安装器或冻结成单个 exe 的流程；请使用 Python 环境分发。
-- 仅在 Windows 11 x64 + Python 3.13 + Windows App Runtime 2.7.2 上做了完整实测；其他组合需要自行验证。
+- 已在 Windows 11 x64 + Windows App Runtime 2.7.2 上，用 Python 3.13.0 与 Python 3.16.0a3 完成真实窗口与全量测试验证；其他组合需要自行验证。
 
 后续方向：响应式状态与数据绑定、`ListView` 数据模板、更多 Fluent 控件（ComboBox、MenuFlyout、ContentDialog、TabView）、多窗口、资源字典主题定制，以及打包工具。
 
