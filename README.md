@@ -9,6 +9,8 @@
 
 PyWinUI3 是一个构建在 **WinUI 3 / Windows App SDK** 之上的 Python 声明式 UI 库。它把 Fluent 2 的语义令牌、字体阶梯、控件与窗口材质带到 Python：没有 WebView，没有 HTML/CSS，也没有仿制皮肤——按钮、输入框、导航和标题栏都是真正的 Windows 原生控件。
 
+> **喜欢 Tkinter 的写法？** 0.3.0 新增了 `pywinui3.simple`：`Window`、`Label`、`Button`、`Entry` + `pack()` / `grid()` / `config()` / `mainloop()`，底下的控件仍然是原生 WinUI 3。见下文「最简单写法：Tkinter 风格 API」和 [`examples/simple_hello.py`](examples/simple_hello.py)。
+
 | 浅色主题 | 深色主题 |
 | --- | --- |
 | ![浅色主题的 PyWinUI3 画廊](docs/images/gallery-light.png) | ![深色主题的 PyWinUI3 画廊](docs/images/gallery-dark.png) |
@@ -22,6 +24,7 @@ PyWinUI3 是一个构建在 **WinUI 3 / Windows App SDK** 之上的 Python 声�
 - **自定义标题栏**：自动适配明暗主题的 Fluent 标题区域；通过 `AppWindowTitleBar.PreferredTheme` 让最小化 / 最大化 / 关闭符号在浅色模式下反色为深色，在深色模式下使用浅色。
 - **高 DPI 清晰渲染**：启动时启用 Per-Monitor V2 DPI 感知，并把逻辑尺寸换算成显示器的实际像素，避免在 125% / 150% 缩放下被系统位图拉伸。
 - **Python 事件回调**：点击、切换、输入、滑块、导航与 InfoBar 关闭都直接回调到 Python。
+- **Tkinter 风格简化 API**：`pywinui3.simple` 让你创建窗口、创建带父级的控件、`pack()` / `grid()`、`config()` 和 `mainloop()`，代码比声明式组件树更短。
 - **完整画廊**：`examples/gallery.py` 展示概览、控件、字体与令牌、关于四个页面，可实时切换主题。
 - **可测试的声明式组件**：组件树在纯 Python 中生成 XAML；无色、无窗口环境下也能进行单元测试。
 
@@ -41,7 +44,7 @@ PyWinUI3 是一个构建在 **WinUI 3 / Windows App SDK** 之上的 Python 声�
 
 ## 安装
 
-已发布到 PyPI：[pywinui3 0.2.0](https://pypi.org/project/pywinui3/)。
+已发布到 PyPI：[pywinui3 0.3.0](https://pypi.org/project/pywinui3/)。
 
 ```powershell
 python -m pip install pywinui3
@@ -78,6 +81,73 @@ python -m pywinui3.gallery
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 ```
+
+## 最简单写法：Tkinter 风格 API
+
+如果你习惯 Tkinter，可以直接用 `pywinui3.simple`，不用手写组件树，也不用继承 `FluentApp`：
+
+```python
+from pywinui3.simple import Button, Entry, Label, Window
+
+win = Window("Hello", width=620, height=460, theme="light")
+
+Label(win, "Hello, PyWinUI3!", style="title").pack(pady=(0, 12))
+name = Entry(win, placeholder="输入名字").pack(fill="x")
+message = Label(win, "你好，世界！", style="subtitle").pack(fill="x", pady=(16, 8))
+
+
+def greet() -> None:
+    message.config(text=f"你好，{name.get()}！")
+
+
+Button(win, "打个招呼", command=greet, accent=True).pack(pady=(8, 0))
+win.mainloop()
+```
+
+完整可运行版本见 [`examples/simple_hello.py`](examples/simple_hello.py)：
+
+```powershell
+.\.venv\Scripts\python.exe examples\simple_hello.py
+```
+
+![Tkinter 风格简化 API 的运行截图](docs/images/simple-hello.png)
+
+操作方式与 Tkinter 很接近：
+
+- 第一个参数是父容器（`Window` 或 `Frame`），例如 `Label(win, "你好")`、`Button(win, "确定", command=ok)`。
+- 用 `.pack(...)` 或 `.grid(...)` 放入窗口；同一个父容器里不要混用两种方式。
+- 用 `.config(...)` 修改文字、状态、占位提示等，用 `.cget(...)` 读取；`Entry` / `TextArea` 还支持 `.get()`、`.set()`、`.insert()`、`.delete()`、`.clear()`。
+- 用 `.mainloop()` 启动窗口；`win.title("新标题")`、`win.geometry("800x600")`、`win.set_theme("dark")`、`win.after(500, callback)` 也可用。
+
+| 控件 | 说明 |
+| --- | --- |
+| `Window(title, width=760, height=560, theme="system", backdrop="mica")`（别名 `Tk`） | 顶层窗口；`title()`、`geometry()`、`set_theme()`、`set_backdrop()`、`after()` / `after_cancel()`、`destroy()` |
+| `Label(win, text, style="body", size=None, bold=None, color="primary")` | 文本；`style` 可取 `display`、`title_large`、`title`、`subtitle`、`body_strong`、`body`、`caption` |
+| `Button(win, text, command=..., accent=True, flat=False, state="normal")` | `invoke()`；`config(text=..., state="disabled")` |
+| `Entry(win, placeholder=..., text="", width=300, on_change=...)` | `get()` / `set()` / `insert()` / `delete()` / `clear()`；`state` 可取 `normal`、`readonly`、`disabled` |
+| `TextArea(win, placeholder=..., height=5, on_change=...)` | 多行输入框，API 与 `Entry` 相同 |
+| `Checkbutton(win, text, checked=False, command=...)`（别名 `CheckBox`） | `get()` / `set()` / `toggle()` / `invoke()` |
+| `Scale(win, from_=0, to=100, value=..., step=1, command=...)` | 水平滑块；`get()` / `set()`；`command` 接收新的 `float` 值 |
+| `Progressbar(win, value=0, maximum=100)`（别名 `ProgressBar`） | `get()` / `set()`；`config(value=..., maximum=...)` |
+| `Frame(win, title=..., border=True, padding=16, spacing=10)` | 容器；内部控件同样使用 `pack()` / `grid()`；`clear()` 清空子控件 |
+| `Separator(win)` | 水平分隔线 |
+
+布局：
+
+```python
+# 垂直堆叠；side="left" 让连续的控件排成一行
+Entry(win, placeholder="名字").pack(fill="x", pady=4)
+Button(win, "确定").pack(side="left", padx=4)
+
+# 表单网格；columnconfigure(0, weight=1) 让第 0 列拉伸
+win.columnconfigure(0, weight=1)
+Label(win, "邮箱").grid(row=0, column=0, sticky="w")
+Entry(win, placeholder="name@example.com").grid(row=1, column=0, sticky="we", pady=6)
+```
+
+`pack` 支持 `side="top" | "left"`、`fill="none" | "x" | "y" | "both"`、`padx` / `pady`；`grid` 支持 `row`、`column`、`rowspan`、`columnspan`、`sticky="nsew"`、`padx` / `pady`。运行期间 `config()` 会直接更新原生控件；新建控件并调用 `pack()` / `grid()` 会自动刷新界面，同时保留已有控件的状态。`Frame` 可以嵌套，用来组合行、列或卡片。
+
+这是面向简单界面的 Tkinter 风格子集，不是 Tkinter 的替代实现：没有 `StringVar`、`place()`、`side="right" | "bottom"` 或任意 Tk 颜色名；颜色使用 Fluent 语义色（如 `primary`、`secondary`、`accent`、`success`、`critical`）。完整声明式能力仍然保留在下面的 API 中。
 
 ## 快速开始
 
@@ -315,14 +385,15 @@ pywinui3/
 │  ├─ app.py          # FluentApp：WinRT Application 引导、窗口生命周期
 │  ├─ window.py       # FluentWindow：标题栏、主题、材质、事件桥接、命名作用域
 │  ├─ components.py   # 声明式 Fluent 组件
+│  ├─ simple.py       # Tkinter 风格简化 API（0.3.0 新增）
 │  ├─ tokens.py       # Fluent 颜色 / 间距 / 圆角 / 字体令牌
 │  ├─ icons.py        # Segoe Fluent Icons 字形
 │  ├─ theme.py        # Theme / Backdrop 枚举
 │  ├─ _win32.py       # Per-Monitor DPI 感知、逻辑像素换算与窗口按钮主题
 │  └─ gallery/        # 画廊应用
-├─ examples/          # hello.py、gallery.py
+├─ examples/          # hello.py、simple_hello.py、gallery.py
 ├─ tutorial/          # 四课实战教程与可直接运行的源码
-├─ tests/             # 35 个纯 Python 单元测试 + 1 个可选真实窗口测试
+├─ tests/             # 50 个纯 Python 单元测试 + 2 个可选真实窗口测试
 ├─ docs/images/       # 实际运行截图
 └─ pyproject.toml
 ```
@@ -340,16 +411,17 @@ pywinui3/
 
 ```powershell
 $env:PYWINUI3_RUN_WINUI_TESTS = "1"
-.\.venv\Scripts\python.exe -m pytest tests\test_winui_integration.py -q
+.\.venv\Scripts\python.exe -m pytest tests\test_winui_integration.py tests\test_simple_integration.py -q
 ```
 
-测试覆盖组件 XAML/绑定生成、令牌与图标、画廊页面、`FluentApp` 配置、DPI 像素换算，以及一个真实 WinUI 窗口的 DPI 感知、窗口物理尺寸、标题栏明暗状态、主题切换、材质切换、文本更新与定时关闭。
+测试覆盖组件 XAML/绑定生成、令牌与图标、画廊页面、`FluentApp` 配置、DPI 像素换算、简化 API 的布局与状态更新，以及真实 WinUI 窗口的 DPI 感知、窗口物理尺寸、标题栏明暗状态、主题切换、材质切换、文本更新、动态控件和定时关闭。
 
 ## 设计边界与路线图
 
-0.2.0 是一个**扎实的 alpha 起点**，不是 Fluent Design System 的完整实现：
+0.3.0 是一个**扎实的 alpha 起点**，不是 Fluent Design System 的完整实现：
 
-- 还没有 MVVM / 响应式状态管理；动态更新目前通过 `window.find()`、`set_text()` 或重建页面完成。
+- 还没有 MVVM / 响应式状态管理；声明式 API 用 `window.find()`、`set_text()` 或重建页面完成动态更新，简化 API 用 `config()` / `set()` 或自动刷新处理。
+- `pywinui3.simple` 是 Tkinter 风格的实用子集，不是完整的 Tkinter 兼容层；它目前只支持水平 `Scale`、`pack(side="top" | "left")`，且每个容器只能用一种布局管理器。
 - 没有自定义控件模板 API；组件通过常用属性生成原生 Fluent 控件，额外 XAML 属性可作为扩展入口。
 - 仅实现一个窗口；多窗口、对话框与画中画尚未封装。
 - 内置图标是精选集合（42 个），不是完整的 Segoe Fluent Icons 目录；可传任意字形字符串。

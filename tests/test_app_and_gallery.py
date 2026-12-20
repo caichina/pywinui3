@@ -13,7 +13,7 @@ def test_public_api_exports_are_resolvable_and_unique() -> None:
     assert len(pywinui3.__all__) == len(set(pywinui3.__all__))
     for name in pywinui3.__all__:
         assert hasattr(pywinui3, name), name
-    assert pywinui3.__version__ == __version__ == "0.2.0"
+    assert pywinui3.__version__ == __version__ == "0.3.0"
 
 
 def test_app_build_default_content_and_callable_content() -> None:

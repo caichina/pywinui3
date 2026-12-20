@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-20
+
+### 新增
+
+- **Tkinter 风格简化 API**：`pywinui3.simple` 提供 `Window`（别名 `Tk`）、`Label`、`Button`、`Entry`、`TextArea`、`Checkbutton`（别名 `CheckBox`）、`Scale`、`Progressbar`（别名 `ProgressBar`）、`Frame` 与 `Separator`。
+- `pack()` / `grid()` 布局，`columnconfigure()` / `rowconfigure()`，`config()` / `cget()`，`get()` / `set()`，`invoke()`，`after()` / `after_cancel()`，以及 `title()` / `geometry()` / `set_theme()` 等 Tkinter 风格方法。
+- 运行期间调用 `config()` 会直接更新原生控件；动态创建并 `pack()` / `grid()` 新控件会自动刷新内容，同时保留现有控件状态。
+- 新示例 `examples/simple_hello.py`，以及简化 API 的纯 Python 单元测试和真实窗口集成测试。
+
 ## 0.2.0 — 2026-12-20
 
 ### 兼容性

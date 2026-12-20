@@ -13,7 +13,7 @@
 项目地址：
 
 - GitHub：<https://github.com/caichina/pywinui3>
-- PyPI：<https://pypi.org/project/pywinui3/0.2.0/>
+- PyPI：<https://pypi.org/project/pywinui3/0.3.0/>
 
 > 【图片位置 1：在 CSDN 编辑器中上传 `docs/images/gallery-light.png`】
 >
@@ -42,7 +42,7 @@ WinUI XAML → PyWinRT → Microsoft.UI.Xaml 原生控件
 - 标题栏按钮会跟随应用实际主题切换深色/浅色符号；
 - 启动时启用 Per-Monitor V2 DPI 感知，在 125% / 150% 缩放下保持清晰。
 
-当前版本 `0.2.0` 包含 18 个 Fluent 组件、7 级字体阶梯、42 个内置图标和四页可交互画廊，并已支持 Python 3.16。
+当前版本 `0.3.0` 包含 18 个 Fluent 组件、7 级字体阶梯、42 个内置图标和四页可交互画廊，支持 Python 3.16，并新增了更简单的 Tkinter 风格写法。
 
 ## 安装
 
@@ -166,9 +166,36 @@ python hello.py
 
 你会得到一个带 Mica 材质的 WinUI 3 窗口。点击“打个招呼”，`greet()` 会通过 `window.set_text()` 更新命名为 `status` 的文本块。
 
+## 0.3.0 新增：更像 Tkinter 的写法
+
+如果觉得上面的声明式组件树还是太长，可以直接使用 `pywinui3.simple`：
+
+```python
+from pywinui3.simple import Button, Entry, Label, Window
+
+win = Window("Hello", width=620, height=460, theme="light")
+Label(win, "Hello, PyWinUI3!", style="title").pack(pady=(0, 12))
+name = Entry(win, placeholder="输入名字").pack(fill="x")
+message = Label(win, "你好，世界！", style="subtitle").pack(fill="x", pady=(16, 8))
+
+
+def greet() -> None:
+    message.config(text=f"你好，{name.get()}！")
+
+
+Button(win, "打个招呼", command=greet, accent=True).pack(pady=(8, 0))
+win.mainloop()
+```
+
+写法是不是很熟悉：`Window` 相当于 `Tk()`，子控件的第一个参数是父容器，`.pack()` / `.grid()` 负责布局，`.config(text=...)` 修改控件，`.mainloop()` 启动窗口。
+
+0.3.0 的简化层包含 `Window`、`Label`、`Button`、`Entry`、`TextArea`、`Checkbutton`、`Scale`、`Progressbar`、`Frame`、`Separator`，以及 `get()` / `set()` / `insert()` / `delete()`、`after()`、`columnconfigure()` / `rowconfigure()` 等常用方法。运行期间调用 `config()` 会直接更新原生控件；新建并 `pack()` 控件会自动刷新窗口，同时保留其余控件的状态。
+
+它是一个实用的 Tkinter 风格子集，而不是完整的 Tkinter 兼容层；底层仍然是原生 WinUI 3 控件。完整说明见 GitHub 上的 README 和 `examples/simple_hello.py`。
+
 ## 怎么写出可维护的小应用
 
-`0.2.0` 还没有 MVVM 或响应式状态库，但可以先用一个非常清晰的模式：
+声明式 API 在 `0.3.0` 里还没有 MVVM 或响应式状态库，但可以先用一个非常清晰的模式：
 
 ```python
 def add_task(self) -> None:
@@ -203,6 +230,8 @@ NavigationView(
 页面切换时，`window.build(page)` 会加载新页面的 XAML、记住独立的名称作用域，并绑定新页面上的事件。
 
 > 【图片位置 3：上传 `docs/images/components-light.png`】
+
+使用 `pywinui3.simple` 时，动态界面可以直接 `.config(text=...)`、`.get()` 或 `window.after(...)`，不需要手动重建整页。
 
 ## 两个实际踩过的坑
 
@@ -261,10 +290,11 @@ python -m pywinui3.gallery
 
 ## 当前边界
 
-`0.2.0` 是一个 alpha 版本，我想如实说明它的范围：
+`0.3.0` 是一个 alpha 版本，我想如实说明它的范围：
 
 - 仅支持 Windows；没有跨平台计划；
-- 还没有 MVVM / 响应式数据绑定，动态界面通过 `window.find()`、`set_text()` 或重建组件树完成；
+- 还没有 MVVM / 响应式数据绑定；声明式 API 通过 `window.find()`、`set_text()` 或重建组件树完成动态更新，简化 API 则使用 `config()` / `set()`；
+- Tkinter 风格简化层目前支持 `pack(side="top" | "left")`、水平 `Scale` 和常用控件子集，不是完整的 Tkinter 兼容层；
 - 只实现了常用组件子集，不是整个 Fluent Design System 的完整复刻；
 - 单窗口；尚未封装多窗口、对话框和 MSIX 打包；
 - 已在 Windows 11 x64 + Python 3.13 / Python 3.16.0a3 + Windows App Runtime 2.7.2 上完整验证。
@@ -275,7 +305,7 @@ python -m pywinui3.gallery
 
 - GitHub：<https://github.com/caichina/pywinui3>
 - PyPI：<https://pypi.org/project/pywinui3/>
-- Releases：<https://github.com/caichina/pywinui3/releases/tag/v0.2.0>
+- Releases：<https://github.com/caichina/pywinui3/releases/tag/v0.3.0>
 - 教程：<https://github.com/caichina/pywinui3/tree/main/tutorial>
 
 如果这个项目对你有帮助，欢迎点一个 Star。感谢阅读！
